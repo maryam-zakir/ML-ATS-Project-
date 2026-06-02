@@ -1,0 +1,25 @@
+# ── Backend API ───────────────────────────────────────────────
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+
+# ── ML / Data ─────────────────────────────────────────────────
+scikit-learn>=1.5.0
+joblib>=1.4.0
+pandas>=2.2.0
+numpy>=2.0.0
+
+# ── NLP ───────────────────────────────────────────────────────
+nltk==3.8.1
+
+# ── PDF Parsing ───────────────────────────────────────────────
+pdfplumber==0.11.0
+PyMuPDF>=1.24.0          # fallback PDF parser (imported as fitz)
+
+# ── Validation ────────────────────────────────────────────────
+pydantic>=2.7.4,<3.0.0
+
+# ── Gemini AI (optional — set GOOGLE_API_KEY in .env) ─────────
+langchain-google-genai>=2.0.0
+langchain-core>=0.3.0
+python-dotenv>=1.0.0

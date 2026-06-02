@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — ATS Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="dashboard-page">
+
+<!-- ── HEADER ──────────────────────────────────────────────── -->
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">ATS<em>Pro</em></span>
+    </a>
+    <nav class="nav-pills">
+      <a href="index.html" class="nav-pill">Home</a>
+      <a href="dashboard.html" class="nav-pill active">Dashboard</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" title="Toggle theme">☾</button>
+  </div>
+</header>
+
+<div class="dashboard-topbar">
+  <div class="dashboard-topbar-inner">
+    <div class="dashboard-topbar-text">
+      <h1>Resume Analyzer</h1>
+      <p>Upload your resume, pick a model, and get your ATS score in seconds.</p>
+    </div>
+    <div class="dashboard-status" id="apiStatus">
+      <span class="status-dot"></span>
+      <span>Checking API…</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── MAIN APP ─────────────────────────────────────────────── -->
+<main class="main-container" id="upload-section">
+
+  <!-- LEFT: INPUT CONTROLS -->
+  <section class="card config-card">
+    <h2 class="card-title">Resume Input</h2>
+
+    <div class="tab-switch">
+      <button class="tab-btn active" data-tab="pdf">PDF Upload</button>
+      <button class="tab-btn"        data-tab="text">Paste Text</button>
+    </div>
+
+    <!-- PDF Tab -->
+    <div class="tab-content active" id="tab-pdf">
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-icon">📄</div>
+        <p class="drop-label">Drag & drop your PDF here</p>
+        <p class="drop-sub">or click to browse</p>
+        <input type="file" id="fileInput" accept=".pdf" hidden/>
+        <div class="file-info" id="fileInfo"></div>
+      </div>
+    </div>
+
+    <!-- Text Tab -->
+    <div class="tab-content" id="tab-text">
+      <textarea id="resumeText" class="resume-textarea" placeholder="Paste your resume text here..."></textarea>
+    </div>
+
+    <!-- Job Description -->
+    <div class="field-group">
+      <label class="field-label">
+        Job Description <span class="optional-tag">optional — unlocks keyword match</span>
+      </label>
+      <textarea id="jobDescription" class="jd-textarea" placeholder="Paste the job description to get match score and missing skills…"></textarea>
+    </div>
+
+    <!-- Model Selection (populated dynamically by app.js) -->
+    <div class="field-group">
+      <label class="field-label">ML / AI Model</label>
+      <div class="model-selector" id="modelSelector">
+        <!-- Default static options shown before API loads -->
+        <div class="model-option selected" data-model="logistic_regression">
+          <span class="model-dot"></span>
+          <div><strong>TF-IDF + Logistic Regression</strong><small>ML Baseline · Fast & accurate</small></div>
+        </div>
+        <div class="model-option" data-model="random_forest">
+          <span class="model-dot"></span>
+          <div><strong>TF-IDF + Random Forest</strong><small>ML Ensemble · Robust</small></div>
+        </div>
+        <div class="model-option" data-model="gemini">
+          <span class="model-dot"></span>
+          <div><strong>Gemini AI (Google)</strong><small>LLM · Deep analysis, red flags, summary</small></div>
+        </div>
+      </div>
+    </div>
+
+    <button class="analyze-btn" id="analyzeBtn">
+      <span class="btn-text">Analyze Resume</span>
+      <span class="btn-icon">→</span>
+    </button>
+
+    <p class="error-msg" id="errorMsg"></p>
+  </section>
+
+  <!-- RIGHT: RESULTS -->
+  <section class="card results-card" id="resultsCard">
+
+    <!-- Placeholder -->
+    <div class="placeholder-state" id="placeholderState">
+      <div class="placeholder-icon">🎯</div>
+      <h3>Results will appear here</h3>
+      <p>Upload a resume, choose a model, and click Analyze to see your ATS score, category prediction, and keyword insights.</p>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-state hidden" id="loadingState">
+      <div class="spinner"></div>
+      <p class="loading-text">Analyzing your resume…</p>
+      <p class="loading-sub">Running ML models and extracting keywords…</p>
+    </div>
+
+    <!-- Results -->
+    <div class="results-content hidden" id="resultsContent">
+
+      <!-- Score ring + meta -->
+      <div class="score-header">
+        <div class="score-circle-wrapper">
+          <svg class="score-ring" viewBox="0 0 120 120">
+            <circle class="ring-bg"   cx="60" cy="60" r="50"/>
+            <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="50"
+              stroke-dasharray="314" stroke-dashoffset="314"/>
+          </svg>
+          <div class="score-inner">
+            <span class="score-num"   id="scoreNum">0</span>
+            <span class="score-label">ATS Score</span>
+          </div>
+        </div>
+
+        <div class="result-meta">
+          <div class="status-badge" id="statusBadge">—</div>
+          <div class="meta-row"><span class="meta-key">Category</span>   <span class="meta-val" id="metaCategory">—</span></div>
+          <div class="meta-row"><span class="meta-key">Confidence</span> <span class="meta-val" id="metaConfidence">—</span></div>
+          <div class="meta-row"><span class="meta-key">Model</span>      <span class="meta-val" id="metaModel">—</span></div>
+          <div class="meta-row"><span class="meta-key">Words</span>      <span class="meta-val" id="metaWords">—</span></div>
+        </div>
+      </div>
+
+      <!-- ATS score bar -->
+      <div class="score-bar-section">
+        <div class="score-bar-labels"><span>ATS Score</span><span id="scoreBarVal">0%</span></div>
+        <div class="score-bar"><div class="score-bar-fill" id="scoreBarFill"></div></div>
+      </div>
+
+      <!-- ══ GEMINI-ONLY SECTION ══════════════════════════════ -->
+      <div class="gemini-section hidden" id="geminiSection">
+        <h3 class="section-title gemini-title">🤖 Gemini AI Deep Analysis</h3>
+
+        <!-- Candidate Summary -->
+        <div class="gemini-summary-box">
+          <h4 class="kw-title" style="color:var(--navy);margin-bottom:8px;">Candidate Summary</h4>
+          <p id="geminiSummary" class="summary-text"></p>
+        </div>
+
+        <!-- Red Flags -->
+        <div id="geminiRedFlagsWrap">
+          <h4 class="kw-title missing" style="margin:16px 0 8px;">Resume Red Flags</h4>
+          <ul id="geminiFlags" class="flags-list"></ul>
+        </div>
+
+        <!-- Missing Skills (Gemini's own list) -->
+        <div id="geminiMissingWrap">
+          <h4 class="kw-title missing" style="margin:16px 0 8px;">✗ Missing Critical Skills</h4>
+          <div id="geminiMissingSkills" class="kw-tags"></div>
+        </div>
+      </div>
+      <!-- ════════════════════════════════════════════════════ -->
+
+      <!-- JD keyword match (all models if JD provided) -->
+      <div class="jd-match-section hidden" id="jdMatchSection">
+        <h3 class="section-title">Job Match Analysis</h3>
+
+        <div class="score-bar-section">
+          <div class="score-bar-labels"><span>Keyword Match</span><span id="jdMatchVal">0%</span></div>
+          <div class="score-bar"><div class="score-bar-fill accent" id="jdMatchFill"></div></div>
+        </div>
+
+        <div class="keyword-grids">
+          <div class="keyword-group">
+            <h4 class="kw-title matched">✓ Matched Keywords</h4>
+            <div class="kw-tags" id="matchedKeywords"></div>
+          </div>
+          <div class="keyword-group">
+            <h4 class="kw-title missing">✗ Missing Keywords</h4>
+            <div class="kw-tags" id="missingKeywords"></div>
+          </div>
+        </div>
+
+        <div class="suggestions-box" id="suggestionsBox"></div>
+      </div>
+
+      <button class="reset-btn" id="resetBtn">← Analyze Another</button>
+    </div>
+
+  </section>
+</main>
+
+<footer class="footer">
+  <p><a href="index.html">← Back to home</a> · FastAPI · scikit-learn · Gemini AI</p>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  const statusEl = document.getElementById("apiStatus");
+  fetch("http://localhost:8000/health")
+    .then(r => r.json())
+    .then(() => {
+      statusEl.innerHTML = '<span class="status-dot online"></span><span>API connected</span>';
+      statusEl.classList.add("online");
+    })
+    .catch(() => {
+      statusEl.innerHTML = '<span class="status-dot offline"></span><span>API offline — start backend</span>';
+      statusEl.classList.add("offline");
+    });
+</script>
+</body>
+</html>

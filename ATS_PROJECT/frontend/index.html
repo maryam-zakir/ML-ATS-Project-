@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ATS Pro — AI Resume Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="landing.css"/>
+</head>
+<body class="landing-page">
+
+<header class="lp-header">
+  <div class="lp-header-inner">
+    <a href="index.html" class="lp-logo">
+      <span class="lp-logo-icon">⬡</span>
+      ATS<em>Pro</em>
+    </a>
+    <nav class="lp-nav">
+      <a href="#features">Features</a>
+      <a href="#models">Models</a>
+      <a href="#how">How it works</a>
+    </nav>
+    <div class="lp-header-actions">
+      <button class="lp-theme-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
+      <a href="dashboard.html" class="lp-btn lp-btn-ghost">Sign in</a>
+      <a href="dashboard.html" class="lp-btn lp-btn-primary">Open Dashboard →</a>
+    </div>
+  </div>
+</header>
+
+<section class="lp-hero">
+  <div class="lp-hero-grid"></div>
+  <div class="lp-hero-glow lp-glow-1"></div>
+  <div class="lp-hero-glow lp-glow-2"></div>
+
+  <div class="lp-hero-inner">
+    <div class="lp-hero-copy reveal">
+      <span class="lp-pill">3-Model Intelligence · ML + Gemini AI</span>
+      <h1>Beat the bots.<br/>Land the <span class="lp-gradient-text">interview.</span></h1>
+      <p class="lp-hero-desc">
+        Professional ATS scoring powered by machine learning and Google Gemini.
+        Upload your resume, match it to any job description, and see exactly what recruiters' systems see.
+      </p>
+      <div class="lp-hero-ctas">
+        <a href="dashboard.html" class="lp-btn lp-btn-primary lp-btn-lg">
+          Start Analyzing
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#how" class="lp-btn lp-btn-outline lp-btn-lg">See how it works</a>
+      </div>
+      <div class="lp-stats">
+        <div class="lp-stat">
+          <strong data-count="3">0</strong>
+          <span>AI Models</span>
+        </div>
+        <div class="lp-stat-divider"></div>
+        <div class="lp-stat">
+          <strong data-count="25">0</strong>
+          <span>Job Categories</span>
+        </div>
+        <div class="lp-stat-divider"></div>
+        <div class="lp-stat">
+          <strong>Instant</strong>
+          <span>PDF Analysis</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lp-hero-visual reveal reveal-delay">
+      <div class="lp-mockup">
+        <div class="lp-mockup-bar">
+          <span></span><span></span><span></span>
+          <div class="lp-mockup-url">dashboard · ats-pro</div>
+        </div>
+        <div class="lp-mockup-body">
+          <div class="lp-mockup-score">
+            <svg viewBox="0 0 100 100" class="lp-ring">
+              <circle cx="50" cy="50" r="42" class="lp-ring-bg"/>
+              <circle cx="50" cy="50" r="42" class="lp-ring-fill" style="stroke-dashoffset: 62"/>
+            </svg>
+            <div class="lp-mockup-score-inner">
+              <span class="lp-mockup-num">82</span>
+              <span>ATS Score</span>
+            </div>
+          </div>
+          <div class="lp-mockup-details">
+            <div class="lp-mockup-badge selected">Selected</div>
+            <div class="lp-mockup-row"><span>Category</span><b>Data Science</b></div>
+            <div class="lp-mockup-row"><span>Match</span><b>87% keywords</b></div>
+            <div class="lp-mockup-tags">
+              <span class="matched">python</span>
+              <span class="matched">ml</span>
+              <span class="matched">pandas</span>
+              <span class="missing">kubernetes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lp-float-card lp-float-1">
+        <span class="lp-float-icon">🎯</span>
+        <div><strong>Category detected</strong><small>Python Developer</small></div>
+      </div>
+      <div class="lp-float-card lp-float-2">
+        <span class="lp-float-icon">✓</span>
+        <div><strong>12 keywords matched</strong><small>vs. job description</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-logos">
+  <p>Powered by industry-standard ML &amp; AI stack</p>
+  <div class="lp-logos-row">
+    <span>scikit-learn</span>
+    <span>FastAPI</span>
+    <span>TF-IDF</span>
+    <span>Gemini AI</span>
+    <span>pdfplumber</span>
+  </div>
+</section>
+
+<section class="lp-section" id="features">
+  <div class="lp-container">
+    <div class="lp-section-head reveal">
+      <span class="lp-label">Features</span>
+      <h2>Everything you need to optimize your resume</h2>
+      <p>From quick ML scoring to deep LLM analysis — built for job seekers and recruiters alike.</p>
+    </div>
+    <div class="lp-features-grid">
+      <article class="lp-feature-card reveal">
+        <div class="lp-feature-icon">📄</div>
+        <h3>PDF &amp; Text Upload</h3>
+        <p>Drag-and-drop PDF resumes or paste plain text. Automatic extraction with pdfplumber.</p>
+      </article>
+      <article class="lp-feature-card reveal reveal-delay">
+        <div class="lp-feature-icon">🔍</div>
+        <h3>Keyword Gap Analysis</h3>
+        <p>Paste a job description to see matched vs. missing keywords and actionable suggestions.</p>
+      </article>
+      <article class="lp-feature-card reveal reveal-delay-2">
+        <div class="lp-feature-icon">📊</div>
+        <h3>ATS Score &amp; Category</h3>
+        <p>Get a clear pass/fail signal, confidence score, and predicted job category in seconds.</p>
+      </article>
+      <article class="lp-feature-card reveal">
+        <div class="lp-feature-icon">🤖</div>
+        <h3>Gemini Deep Analysis</h3>
+        <p>Red flags, missing critical skills, and a candidate summary from Google's Gemini AI.</p>
+      </article>
+      <article class="lp-feature-card reveal reveal-delay">
+        <div class="lp-feature-icon">⚡</div>
+        <h3>3 Model Comparison</h3>
+        <p>Switch between Logistic Regression, Random Forest, and Gemini on every analysis.</p>
+      </article>
+      <article class="lp-feature-card reveal reveal-delay-2">
+        <div class="lp-feature-icon">🌙</div>
+        <h3>Dark &amp; Light Mode</h3>
+        <p>Polished dashboard with theme persistence — comfortable for long review sessions.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section lp-section-dark" id="models">
+  <div class="lp-container">
+    <div class="lp-section-head reveal">
+      <span class="lp-label">Models</span>
+      <h2>Three engines. One dashboard.</h2>
+      <p>Choose the right level of analysis for your needs.</p>
+    </div>
+    <div class="lp-models-grid">
+      <article class="lp-model-card reveal">
+        <div class="lp-model-tag">ML Baseline</div>
+        <h3>Logistic Regression</h3>
+        <p>TF-IDF vectorization with a fast, interpretable classifier. Ideal for quick category predictions.</p>
+        <ul>
+          <li>~99% training accuracy</li>
+          <li>Instant inference</li>
+          <li>Confidence scoring</li>
+        </ul>
+      </article>
+      <article class="lp-model-card lp-model-featured reveal reveal-delay">
+        <div class="lp-model-tag">Recommended</div>
+        <h3>Random Forest</h3>
+        <p>Ensemble model that captures complex resume patterns across 25 job categories.</p>
+        <ul>
+          <li>Robust to noise</li>
+          <li>Strong generalization</li>
+          <li>Keyword matching</li>
+        </ul>
+      </article>
+      <article class="lp-model-card reveal reveal-delay-2">
+        <div class="lp-model-tag">LLM</div>
+        <h3>Gemini AI</h3>
+        <p>Google's Gemini evaluates your resume against the job description with human-like rigor.</p>
+        <ul>
+          <li>Red flag detection</li>
+          <li>Missing skills list</li>
+          <li>Candidate summary</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section" id="how">
+  <div class="lp-container">
+    <div class="lp-section-head reveal">
+      <span class="lp-label">How it works</span>
+      <h2>Three steps to a stronger resume</h2>
+    </div>
+    <div class="lp-steps">
+      <div class="lp-step reveal">
+        <div class="lp-step-num">01</div>
+        <h3>Upload</h3>
+        <p>Drop your PDF or paste resume text directly into the dashboard.</p>
+      </div>
+      <div class="lp-step-line"></div>
+      <div class="lp-step reveal reveal-delay">
+        <div class="lp-step-num">02</div>
+        <h3>Configure</h3>
+        <p>Add an optional job description and pick your analysis model.</p>
+      </div>
+      <div class="lp-step-line"></div>
+      <div class="lp-step reveal reveal-delay-2">
+        <div class="lp-step-num">03</div>
+        <h3>Analyze</h3>
+        <p>Get your ATS score, category, keyword gaps, and AI insights instantly.</p>
+      </div>
+    </div>
+    <div class="lp-cta-block reveal">
+      <h2>Ready to see your real ATS score?</h2>
+      <p>Open the dashboard and analyze your first resume in under a minute.</p>
+      <a href="dashboard.html" class="lp-btn lp-btn-primary lp-btn-lg">
+        Go to Dashboard →
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="lp-footer">
+  <div class="lp-container lp-footer-inner">
+    <a href="index.html" class="lp-logo">
+      <span class="lp-logo-icon">⬡</span>
+      ATS<em>Pro</em>
+    </a>
+    <p>Built with FastAPI · scikit-learn · Gemini AI · Vanilla JS</p>
+    <a href="dashboard.html" class="lp-footer-link">Dashboard →</a>
+  </div>
+</footer>
+
+<script src="landing.js"></script>
+</body>
+</html>
